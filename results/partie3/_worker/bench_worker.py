@@ -260,10 +260,17 @@ def main():
     if cfg.get("epoch_batch"):
         eb = cfg["epoch_batch"]
         perm = rng.permutation(n)
+        starts = list(range(0, n, eb))
+        limit = cfg.get("epoch_max_batches")
+        sampled = bool(limit) and len(starts) > limit
+        todo = starts[:limit] if sampled else starts
         t = time.perf_counter()
-        for i in range(0, n, eb):
+        for i in todo:
             loader.load_batch(perm[i:i + eb])
-        res["epoch_s"] = time.perf_counter() - t
+        elapsed = time.perf_counter() - t
+        # époque estimée = temps moyen d'un batch × nombre total de batchs (si on n'a pas tout lu)
+        res["epoch_s"] = elapsed * len(starts) / len(todo)
+        res["epoch_estimated"] = int(sampled)
         res["ram_epoch_mb"] = rss_mb() - base
         res["ram_epoch_private_mb"] = (rss_mb() - shared_mb()) - (base - base_shared)
 
