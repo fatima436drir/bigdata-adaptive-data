@@ -95,7 +95,7 @@ def evaluate_ml_vs_oracle(
     return pd.DataFrame(rows)
 
 
-def load_partie3_results(root: str | Path = ".") -> tuple[pd.DataFrame, pd.DataFrame]:
+def load_partie3_results(root: str | Path = "..") -> tuple[pd.DataFrame, pd.DataFrame]:
     root_path = Path(root).resolve()
     bench = pd.read_csv(root_path / "results/partie3/runs_benchmark.csv")
     scale = pd.read_csv(root_path / "results/partie3/runs_scalabilite.csv")
