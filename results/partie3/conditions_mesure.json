@@ -1,0 +1,28 @@
+{
+  "principal": {
+    "cpu_percent": 13.3,
+    "ram_disponible_gio": 4.48,
+    "ok": false,
+    "heure": "2026-12-27 22:06:46",
+    "processus_les_plus_actifs": [
+      "python3.13.exe (40 %)",
+      "Code.exe (26 %)",
+      "System (17 %)",
+      "WmiPrvSE.exe (16 %)",
+      "svchost.exe (11 %)"
+    ]
+  },
+  "scalabilite": {
+    "cpu_percent": 36.4,
+    "ram_disponible_gio": 4.65,
+    "ok": false,
+    "heure": "2026-12-27 22:15:43",
+    "processus_les_plus_actifs": [
+      "Code.exe (54 %)",
+      "python3.13.exe (49 %)",
+      "Code.exe (42 %)",
+      "MsMpEng.exe (32 %)",
+      "Code.exe (19 %)"
+    ]
+  }
+}
